@@ -1,0 +1,16 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Dependencies
+node_modules/
+
+# Operating system files
+Thumbs.db
+.DS_Store
