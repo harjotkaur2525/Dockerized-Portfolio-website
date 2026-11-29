@@ -60,3 +60,40 @@
 .gallery-four .project-figure figcaption{min-height:92px}
 @media(min-width:1050px){.gallery-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.gallery-four{grid-template-columns:1fr}.gallery-four .project-figure img{height:230px}.gallery-four .project-figure figcaption{min-height:0}}
+
+
+/* Portfolio refinement: readable type, one project per row, and horizontal workflows */
+body{font-size:17px;line-height:1.78}
+.nav{font-size:.92rem}
+.hero-lead{font-size:1.12rem}
+.section-heading>p,.about-text,.timeline p,.skill-groups p{font-size:1rem;line-height:1.85}
+.project-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+.project-card,.project-feature{grid-column:auto;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr);min-height:320px}
+.project-visual,.project-visual.image-link img{min-height:320px}
+.project-info{padding:clamp(24px,3vw,40px)}
+.project-info>p:not(.eyebrow){font-size:1rem;line-height:1.8}
+.project-info h3{font-size:2rem}
+.project-info .eyebrow{font-size:.68rem}
+.tags span{font-size:.72rem}
+.text-link{font-size:.9rem}
+.detail-page{width:min(1040px,88vw)}
+.detail-lead{font-size:1.32rem;line-height:1.85}
+.detail-panel p,.detail-panel li{font-size:1.02rem;line-height:1.9}
+.detail-panel h2{font-size:1.85rem}
+.detail-panel h3{font-size:1.35rem}
+.detail-panel figcaption{font-size:.92rem;line-height:1.75}
+.workflow-flow{display:flex;align-items:stretch;gap:34px;overflow-x:auto;list-style:none;padding:12px 4px 24px;margin:24px 0;scroll-snap-type:x mandatory}
+.workflow-flow li{position:relative;display:flex;flex:1 0 190px;flex-direction:column;justify-content:flex-start;gap:10px;min-height:175px;padding:22px 20px;background:#eee3d0;border:1px solid rgba(121,13,22,.28);border-top:4px solid var(--wine);scroll-snap-align:start}
+.workflow-flow li:after{content:"→";position:absolute;right:-29px;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:700;color:var(--wine)}
+.workflow-flow li:last-child:after{content:none}
+.workflow-flow li b{font:600 1.1rem var(--serif);color:var(--wine);line-height:1.35}
+.workflow-flow li span{display:block;color:#514941;font-size:.92rem;line-height:1.65}
+.workflow-flow li:before{content:"";display:none}
+@media(max-width:760px){
+ body{font-size:16px}
+ .project-card,.project-feature{grid-template-columns:1fr}
+ .project-visual,.project-visual.image-link img{min-height:230px}
+ .project-info>p:not(.eyebrow){font-size:.98rem}
+ .workflow-flow{gap:30px}
+ .workflow-flow li{flex-basis:220px}
+}
