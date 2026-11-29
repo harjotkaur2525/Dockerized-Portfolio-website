@@ -1,0 +1,88 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main, portfolio-upgrade]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-backend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend packages
+        run: pip install -r backend/requirements.txt
+
+      - name: Check Python syntax
+        run: python -m py_compile backend/app.py backend/test_app.py
+
+      - name: Run backend tests
+        run: python -m unittest discover -s backend -p 'test_*.py'
+
+      - name: Start containers for smoke test
+        env:
+          SECRET_KEY: ci-secret-key-for-smoke-test-at-least-32-characters
+          ADMIN_USERNAME: ci-admin
+          ADMIN_PASSWORD: ci-test-password-123
+        run: docker compose up -d --build
+
+      - name: Check website and backend
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://localhost:8080/health >/dev/null; then
+              break
+            fi
+            sleep 3
+          done
+          curl -fsS http://localhost:8080/
+          curl -fsS http://localhost:8080/health
+          curl -fsS http://localhost:8080/api/projects
+          curl -fsS http://localhost:8080/admin/login >/dev/null
+
+      - name: Stop test containers
+        if: always()
+        run: docker compose down -v
+
+  publish-images:
+    needs: check-backend
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
+        uses: docker/login-action@v3
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
+
+      - name: Build and push website image
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ${{ env.DOCKERHUB_USERNAME }}/portfolio-website:latest
+
+      - name: Build and push backend image
+        if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ env.DOCKERHUB_USERNAME }}/portfolio-backend:latest
