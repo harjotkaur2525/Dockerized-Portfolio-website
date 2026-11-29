@@ -20,7 +20,7 @@ DATABASE = DATA_DIR / "portfolio.db"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "pdf"}
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "change-this-before-deployment")
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "")
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -36,8 +36,15 @@ app.config["CONTACT_RECEIVER"] = os.getenv("CONTACT_RECEIVER", os.getenv("MAIL_U
 csrf = CSRFProtect(app)
 limiter = Limiter(get_remote_address, app=app, default_limits=[])
 mail = Mail(app)
+admin_username = admin_username
 admin_password = os.getenv("ADMIN_PASSWORD", "")
-admin_password_hash = generate_password_hash(admin_password) if admin_password else ""
+
+if len(app.config["SECRET_KEY"]) < 32 or app.config["SECRET_KEY"].startswith("replace-with"):
+    raise RuntimeError("Set a unique SECRET_KEY with at least 32 characters in your .env file.")
+if not admin_username or len(admin_password) < 12 or admin_password.startswith("replace-with"):
+    raise RuntimeError("Set ADMIN_USERNAME and an ADMIN_PASSWORD of at least 12 characters in your .env file.")
+
+admin_password_hash = generate_password_hash(admin_password)
 
 
 def connect_db():
