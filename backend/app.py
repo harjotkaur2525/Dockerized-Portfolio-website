@@ -15,6 +15,7 @@ DATA.mkdir(parents=True,exist_ok=True); UPLOADS.mkdir(parents=True,exist_ok=True
 DB=DATA/"portfolio.sqlite3"; IMAGE_EXT={"png","jpg","jpeg","webp"}; ALLOWED=IMAGE_EXT|{"pdf"}
 app=Flask(__name__,template_folder="templates")
 app.config.update(SECRET_KEY=os.getenv("SECRET_KEY",""),MAX_CONTENT_LENGTH=8*1024*1024,SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE="Lax",SESSION_COOKIE_SECURE=os.getenv("COOKIE_SECURE","false").lower()=="true",MAIL_SERVER=os.getenv("MAIL_SERVER","smtp.gmail.com"),MAIL_PORT=int(os.getenv("MAIL_PORT","587")),MAIL_USE_TLS=True,MAIL_USERNAME=os.getenv("MAIL_USERNAME",""),MAIL_PASSWORD=os.getenv("MAIL_PASSWORD",""),MAIL_DEFAULT_SENDER=os.getenv("MAIL_USERNAME",""))
+app.config["SESSION_COOKIE_NAME"] = "portfolio_recovery_session"
 if len(app.config["SECRET_KEY"])<32: raise RuntimeError("Set a unique SECRET_KEY (at least 32 characters).")
 ADMIN_USER=os.getenv("ADMIN_USERNAME",""); ADMIN_HASH=generate_password_hash(os.getenv("ADMIN_PASSWORD","")) if len(os.getenv("ADMIN_PASSWORD",""))>=12 else ""
 if not ADMIN_USER or not ADMIN_HASH: raise RuntimeError("Set ADMIN_USERNAME and ADMIN_PASSWORD (at least 12 characters).")
