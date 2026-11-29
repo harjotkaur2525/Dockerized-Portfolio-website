@@ -6,6 +6,7 @@ from pathlib import Path
 
 TEST_DATA = tempfile.mkdtemp(prefix="portfolio-tests-")
 os.environ["DATA_DIR"] = TEST_DATA
+os.environ["SECRET_KEY"] = "test-secret-key-for-unit-tests-only-12345"
 os.environ["ADMIN_USERNAME"] = "test-admin"
 os.environ["ADMIN_PASSWORD"] = "test-password"
 
