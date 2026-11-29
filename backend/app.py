@@ -36,7 +36,7 @@ app.config["CONTACT_RECEIVER"] = os.getenv("CONTACT_RECEIVER", os.getenv("MAIL_U
 csrf = CSRFProtect(app)
 limiter = Limiter(get_remote_address, app=app, default_limits=[])
 mail = Mail(app)
-admin_username = admin_username
+admin_username = os.getenv("ADMIN_USERNAME", "")
 admin_password = os.getenv("ADMIN_PASSWORD", "")
 
 if len(app.config["SECRET_KEY"]) < 32 or app.config["SECRET_KEY"].startswith("replace-with"):
