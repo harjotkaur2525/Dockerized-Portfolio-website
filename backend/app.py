@@ -12,8 +12,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data"))
-UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", BASE_DIR / "uploads"))
+DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads")))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 DATABASE = DATA_DIR / "portfolio.db"
@@ -36,6 +36,8 @@ app.config["CONTACT_RECEIVER"] = os.getenv("CONTACT_RECEIVER", os.getenv("MAIL_U
 csrf = CSRFProtect(app)
 limiter = Limiter(get_remote_address, app=app, default_limits=[])
 mail = Mail(app)
+admin_password = os.getenv("ADMIN_PASSWORD", "")
+admin_password_hash = generate_password_hash(admin_password) if admin_password else ""
 
 
 def connect_db():
@@ -102,9 +104,13 @@ def public_projects():
 
 
 @app.post("/api/contact")
+@csrf.exempt
 @limiter.limit("5 per hour")
 def contact():
-    data = request.get_json(silent=True) or request.form
+    if not request.is_json:
+        return jsonify({"message": "Send the form as JSON."}), 415
+
+    data = request.get_json(silent=True) or {}
     name = str(data.get("name", "")).strip()
     email = str(data.get("email", "")).strip()
     subject = str(data.get("subject", "")).strip()
@@ -143,11 +149,10 @@ def contact():
 def admin_login():
     if request.method == "POST":
         username = os.getenv("ADMIN_USERNAME", "")
-        password = os.getenv("ADMIN_PASSWORD", "")
         entered_username = request.form.get("username", "")
         entered_password = request.form.get("password", "")
-        if username and password and entered_username == username and check_password_hash(
-            generate_password_hash(password), entered_password
+        if username and admin_password_hash and entered_username == username and check_password_hash(
+            admin_password_hash, entered_password
         ):
             session.clear()
             session["admin_logged_in"] = True
