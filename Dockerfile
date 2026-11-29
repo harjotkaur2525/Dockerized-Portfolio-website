@@ -1,14 +1,4 @@
-
-FROM nginx:alpine
-
-# Remove default Nginx website
-RUN rm -rf /usr/share/nginx/html/*
-
-# Copy portfolio website into Nginx
+FROM nginx:1.27-alpine
 COPY website/ /usr/share/nginx/html/
-
-# Expose HTTP port
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
-
-# Start Nginx
-CMD ["nginx", "-g", "daemon off;"]

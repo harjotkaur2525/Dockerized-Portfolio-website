@@ -1,16 +1,6 @@
-# Environment and secret files
 .env
-.env.*
-!.env.example
-*.pem
-*.key
-
-# Logs
-*.log
-
-# Dependencies
-node_modules/
-
-# Operating system files
-Thumbs.db
+__pycache__/
+*.py[cod]
+backend/data/
+backend/uploads/
 .DS_Store
