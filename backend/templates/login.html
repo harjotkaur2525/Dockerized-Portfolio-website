@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | Portfolio</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f6f0e9;color:#30231f;display:grid;place-items:center;min-height:100vh;margin:0}
+    main{background:white;padding:32px;border-radius:14px;width:min(360px,85%);box-shadow:0 10px 35px #0001}
+    input,button{box-sizing:border-box;width:100%;padding:12px;margin:8px 0;border:1px solid #cdbdb1;border-radius:7px}
+    button{background:#874f41;color:white;border:0;cursor:pointer}
+    a{color:#874f41}.error{color:#a22}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Portfolio Admin</h1>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="{{ category }}">{{ message }}</p>
+  {% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" autocomplete="username" required>
+    <label>Password</label><input type="password" name="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <a href="/">Back to portfolio</a>
+</main>
+</body>
+</html>
