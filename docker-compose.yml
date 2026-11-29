@@ -1,13 +1,30 @@
-
 services:
-  portfolio:
+  backend:
+    build: ./backend
+    container_name: portfolio-backend
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - portfolio_data:/app/data
+      - portfolio_uploads:/app/uploads
+    restart: unless-stopped
+
+  website:
     build:
       context: .
       dockerfile: Dockerfile
-
     container_name: portfolio-website
-
     ports:
       - "8080:80"
-
+    depends_on:
+      - backend
+    volumes:
+      - portfolio_uploads:/usr/share/nginx/html/uploads:ro
     restart: unless-stopped
+
+volumes:
+  portfolio_data:
+  portfolio_uploads:
