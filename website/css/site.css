@@ -144,3 +144,13 @@ body{font-size:17px;line-height:1.78}
 /* Hero name: keep the full name together on desktop and mobile. */
 .hero h1.hero-name{white-space:nowrap;font-size:clamp(2.45rem,5.3vw,5.1rem);letter-spacing:-.045em;line-height:1.12}
 @media(max-width:480px){.hero h1.hero-name{font-size:clamp(2.25rem,10vw,3.2rem)}}
+
+/* Skills: restore clear category boxes with compact technology chips */
+#managed-skills.skill-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+#managed-skills .skill-box{min-width:0;padding:25px 23px;background:#fffaf1;border:1px solid rgba(121,13,22,.18);border-top:4px solid var(--wine);box-shadow:0 8px 22px rgba(42,31,25,.045)}
+#managed-skills .skill-box h3{font:600 1.35rem var(--serif);color:var(--wine);margin:0 0 18px}
+#managed-skills .skill-items{display:flex;flex-wrap:wrap;gap:10px}
+#managed-skills .skill-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;background:#f1e8d9;border:1px solid rgba(42,31,25,.10);color:#514941;font-size:.84rem;font-weight:600;line-height:1.35;border-radius:4px}
+#managed-skills .skill-chip img{width:19px;height:19px;object-fit:contain}
+@media(max-width:800px){#managed-skills.skill-groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#managed-skills.skill-groups{grid-template-columns:1fr}#managed-skills .skill-box{padding:21px}}
