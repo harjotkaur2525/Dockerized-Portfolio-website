@@ -68,12 +68,6 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
-        count = db.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
-        if count == 0:
-            db.execute(
-                "INSERT INTO projects (title, description, technologies, project_url) VALUES (?, ?, ?, ?)",
-                ("SafeWaste AI", "AI-powered biomedical waste classification system. See the existing portfolio case study for details.", "Flask, PyTorch, ResNet-18, OpenCV, SQLite", "https://github.com/pixelledbot/SafeWasteAI")
-            )
 
 
 def admin_required(view):
