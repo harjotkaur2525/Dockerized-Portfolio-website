@@ -160,6 +160,21 @@ def add_interest():
  except ValueError as e:flash(str(e));return redirect(url_for("dashboard"))
  with db() as c:c.execute("INSERT INTO interests(title,description,image_url) VALUES(?,?,?)",(title,desc,image_url))
  flash("Interest added.");return redirect(url_for("dashboard"))
+@app.post("/admin/interests/<int:iid>/edit")
+@admin_required
+def edit_interest(iid):
+ title=request.form.get("title","").strip();desc=request.form.get("description","").strip()
+ if not title or not desc:flash("Interest title and description are required.");return redirect(url_for("dashboard"))
+ with db() as c:
+  row=c.execute("SELECT image_url FROM interests WHERE id=?",(iid,)).fetchone()
+  if not row:flash("Interest not found.");return redirect(url_for("dashboard"))
+  image_url=row["image_url"] or ""
+  try:
+   uploaded=save_image(request.files.get("image"))
+   if uploaded:image_url=uploaded
+  except ValueError as e:flash(str(e));return redirect(url_for("dashboard"))
+  c.execute("UPDATE interests SET title=?,description=?,image_url=? WHERE id=?",(title,desc,image_url,iid))
+ flash("Interest updated.");return redirect(url_for("dashboard"))
 @app.post("/admin/interests/<int:iid>/delete")
 @admin_required
 def delete_interest(iid):
