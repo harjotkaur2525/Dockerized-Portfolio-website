@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Portfolio</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f6f0e9;color:#30231f;margin:0;padding:24px}
+    main{max-width:1000px;margin:auto}.panel{background:white;padding:20px;margin:18px 0;border-radius:12px}
+    a,button{color:#874f41}button{padding:9px 14px;cursor:pointer}table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #eee;vertical-align:top}
+    input[type=file]{display:block;margin:12px 0}.success{color:green}.error{color:#a22}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+<main>
+  <div class="actions"><h1>Portfolio Admin</h1><a href="/">View website</a>
+    <form method="post" action="{{ url_for('admin_logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out</button>
+    </form>
+  </div>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="{{ category }}">{{ message }}</p>
+  {% endfor %}
+  <section class="panel">
+    <h2>Projects</h2>
+    <p><a href="{{ url_for('manage_project') }}">Add a project</a></p>
+    {% if projects %}
+    <table><tr><th>Project</th><th>Description</th><th>Actions</th></tr>
+    {% for project in projects %}
+      <tr><td>{{ project.title }}</td><td>{{ project.description }}</td><td class="actions">
+        <a href="{{ url_for('manage_project', project_id=project.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('delete_project', project_id=project.id) }}" onsubmit="return confirm('Delete this project?')">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Delete</button>
+        </form>
+      </td></tr>
+    {% endfor %}</table>
+    {% else %}<p>No projects yet.</p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Contact messages ({{ messages|length }})</h2>
+    {% if messages %}
+    <table><tr><th>From</th><th>Subject / Message</th><th>Date</th></tr>
+    {% for item in messages %}
+      <tr><td>{{ item.name }}<br>{{ item.email }}</td><td>{{ item.subject }}<br>{{ item.message }}</td><td>{{ item.created_at }}</td></tr>
+    {% endfor %}</table>
+    {% else %}<p>No messages received yet.</p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Upload a file</h2>
+    <p>Allowed: PNG, JPG, WEBP, PDF. Maximum size: 5 MB.</p>
+    <form method="post" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="file" name="file" accept=".png,.jpg,.jpeg,.webp,.pdf" required>
+      <button type="submit">Upload</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
