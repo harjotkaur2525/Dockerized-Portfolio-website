@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Portfolio Admin</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f6f0e9;color:#30231f;padding:24px}
+    main{max-width:650px;margin:auto;background:white;padding:28px;border-radius:12px}
+    label{display:block;margin-top:14px}input,textarea{box-sizing:border-box;width:100%;padding:11px;margin-top:6px;border:1px solid #cdbdb1;border-radius:7px}
+    button{margin-top:18px;padding:11px 18px;background:#874f41;color:white;border:0;border-radius:7px;cursor:pointer}
+    a{color:#874f41}
+  </style>
+</head>
+<body>
+<main>
+  <h1>{{ 'Edit project' if project else 'Add project' }}</h1>
+  {% for category, message in get_flashed_messages(with_categories=true) %}<p>{{ message }}</p>{% endfor %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Title</label><input name="title" value="{{ project.title if project else '' }}" required maxlength="120">
+    <label>Description</label><textarea name="description" rows="5" required>{{ project.description if project else '' }}</textarea>
+    <label>Technologies (comma separated)</label><input name="technologies" value="{{ project.technologies if project else '' }}">
+    <label>Project URL</label><input type="url" name="project_url" value="{{ project.project_url if project else '' }}">
+    <button type="submit">Save project</button>
+  </form>
+  <p><a href="{{ url_for('admin_dashboard') }}">Back to dashboard</a></p>
+</main>
+</body>
+</html>
