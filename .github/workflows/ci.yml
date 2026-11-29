@@ -27,8 +27,29 @@ jobs:
       - name: Run backend tests
         run: python -m unittest discover -s backend -p 'test_*.py'
 
-      - name: Build Docker images
-        run: docker compose build
+      - name: Start containers for smoke test
+        env:
+          SECRET_KEY: ci-secret-key-for-smoke-test-at-least-32-characters
+          ADMIN_USERNAME: ci-admin
+          ADMIN_PASSWORD: ci-test-password-123
+        run: docker compose up -d --build
+
+      - name: Check website and backend
+        run: |
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://localhost:8080/health >/dev/null; then
+              break
+            fi
+            sleep 3
+          done
+          curl -fsS http://localhost:8080/
+          curl -fsS http://localhost:8080/health
+          curl -fsS http://localhost:8080/api/projects
+          curl -fsS http://localhost:8080/admin/login >/dev/null
+
+      - name: Stop test containers
+        if: always()
+        run: docker compose down -v
 
   publish-images:
     needs: check-backend
