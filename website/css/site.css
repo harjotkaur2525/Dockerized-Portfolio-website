@@ -133,3 +133,9 @@ body{font-size:17px;line-height:1.78}
 .admin-thumb{width:150px;height:110px;object-fit:cover;background:#eee3d0}
 .admin-entry>form:last-child{grid-column:2}
 @media(max-width:700px){.interest-grid{grid-template-columns:1fr}.admin-two{grid-template-columns:1fr}.admin-entry{grid-template-columns:1fr}.admin-entry>form:last-child{grid-column:1}.admin-thumb{width:100%;height:180px}.admin-top{align-items:flex-start;flex-direction:column}}
+
+.managed-project{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:26px;align-items:center;background:#fffaf1;border:1px solid var(--line);margin:18px 0;padding:22px}
+.managed-project-image{width:100%;height:240px;object-fit:cover;background:#eee3d0}
+.managed-project-copy h3{font:600 1.8rem var(--serif);margin:5px 0}
+.managed-project-copy p{color:var(--muted)}
+@media(max-width:760px){.managed-project{grid-template-columns:1fr}.managed-project-image{height:210px}}
