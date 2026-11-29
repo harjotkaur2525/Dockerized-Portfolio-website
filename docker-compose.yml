@@ -3,9 +3,9 @@ services:
     build: ./backend
     container_name: portfolio-backend
     environment:
-      SECRET_KEY: ${SECRET_KEY:-change-this-before-deployment}
+      SECRET_KEY: ${SECRET_KEY:-}
       ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-this-password}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       MAIL_SERVER: ${MAIL_SERVER:-smtp.gmail.com}
       MAIL_PORT: ${MAIL_PORT:-587}
       MAIL_USERNAME: ${MAIL_USERNAME:-}
