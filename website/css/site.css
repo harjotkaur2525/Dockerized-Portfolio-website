@@ -52,3 +52,11 @@
 .detail-panel>p{line-height:1.9}
 @media(max-width:760px){.project-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-three{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-three .project-figure:last-child{grid-column:span 2}.gallery-two{grid-template-columns:1fr}.feature-grid,.architecture-list{grid-template-columns:1fr}.project-visual.image-link img{min-height:220px}}
 @media(max-width:480px){.project-meta-grid{grid-template-columns:1fr 1fr}.gallery-three{grid-template-columns:1fr}.gallery-three .project-figure:last-child{grid-column:auto}.image-placeholder-grid{grid-template-columns:1fr}.challenge-table>div{grid-template-columns:1fr}.challenge-table>div:first-child{display:none}.challenge-table span{border-bottom:0}.challenge-table>div+div{padding:8px 0;border-bottom:1px solid var(--line)}}
+
+/* Four-up Buddy screenshot gallery: consistent frames without cropping interface details */
+.gallery-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery-four .project-figure{margin:0;min-width:0}
+.gallery-four .project-figure img{display:block;width:100%;height:260px;max-height:none;object-fit:contain;object-position:center;background:#e9e0d2;padding:10px}
+.gallery-four .project-figure figcaption{min-height:92px}
+@media(min-width:1050px){.gallery-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gallery-four{grid-template-columns:1fr}.gallery-four .project-figure img{height:230px}.gallery-four .project-figure figcaption{min-height:0}}
