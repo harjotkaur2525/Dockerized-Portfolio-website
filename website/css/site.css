@@ -139,3 +139,8 @@ body{font-size:17px;line-height:1.78}
 .managed-project-copy h3{font:600 1.8rem var(--serif);margin:5px 0}
 .managed-project-copy p{color:var(--muted)}
 @media(max-width:760px){.managed-project{grid-template-columns:1fr}.managed-project-image{height:210px}}
+
+
+/* Hero name: keep the full name together on desktop and mobile. */
+.hero h1.hero-name{white-space:nowrap;font-size:clamp(2.45rem,5.3vw,5.1rem);letter-spacing:-.045em;line-height:1.12}
+@media(max-width:480px){.hero h1.hero-name{font-size:clamp(2.25rem,10vw,3.2rem)}}
