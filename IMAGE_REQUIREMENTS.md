@@ -21,24 +21,25 @@ All paths below are relative to the `website/` directory unless stated otherwise
 
 ### Architecture diagrams
 
-| File | Used for | Suggested caption |
+| File | Correct project/use | Description |
 |---|---|---|
-| `architecture/system-architecture.png` | SafeWaste 2.0 architecture section | Major system block diagram |
-| `architecture/workflow.png` | Buddy workflow section and project card | Buddy workflow from video idea to export |
+| `architecture/workflow.png` | SafeWaste AI case study | Waste-image workflow: upload/camera capture, optional crop, preprocessing, ResNet-18 classification, confidence and Grad-CAM, result guidance, SQLite history and optional reporting |
+| `architecture/system-architecture.png` | SafeWaste AI case study | Software architecture showing the client, Flask/Python web application, ResNet-18/PyTorch classification engine and SQLite history/feedback database |
 
-## Buddy screenshots still needed
+**Important:** These two diagrams describe SafeWaste AI. They are not Buddy diagrams and do not represent the complete SafeWaste 2.0 hardware prototype. Buddy's workflow is described in text and illustrated with the Buddy interface screenshots below. SafeWaste 2.0's hardware/software sequence is currently described in text until a dedicated hardware block diagram is supplied.
 
-The current branch contains the Buddy workflow diagram, but the following Buddy UI screenshots were not present in `website/screenshots/` when the project files were checked. Add these files to that folder to replace the styled placeholders on the Buddy case-study page.
+## Buddy interface screenshots
 
-| Exact filename | What to capture | Recommended size |
-|---|---|---|
-| `buddy-dashboard.png` | Main Buddy dashboard showing project list or overview | 1600 × 1000 px |
-| `buddy-workspace.png` | An opened project workspace | 1600 × 1000 px |
-| `buddy-script-editor.png` | Script generation and editing/version interface | 1600 × 1000 px |
-| `buddy-video-preview.png` | Rendered video preview or composition workspace | 1600 × 1000 px |
-| `buddy-exports.png` | Available export formats or completed export panel | 1600 × 1000 px |
+The Buddy case-study page and project-card thumbnails now reference these exact filenames under `website/screenshots/`. These files were supplied as local filenames by the project owner, but were not yet present on the checked GitHub branch when the code was updated. Push the image files with these exact names to make them appear on the live page.
 
-Use PNG or high-quality JPG. Keep sensitive information, API keys, private user data and credentials out of screenshots.
+| Exact filename | Caption/role used on the portfolio |
+|---|---|
+| `buddy-signup.png` | Account sign-up — Buddy account-entry screen |
+| `buddy-userdashboard.png` | User dashboard — dashboard for accessing projects and workspace; also used as the project-card thumbnail |
+| `buddy-testproject.png` | Sample project — individual project workflow view |
+| `buddy-youtube.png` | YouTube integration — connection or publishing workflow interface |
+
+Keep the original aspect ratio. The gallery uses contained image fitting so interface screenshots are not cropped. Keep API keys, passwords, private user information and credentials out of screenshots.
 
 ## SafeWaste 2.0 hardware photographs still needed
 
