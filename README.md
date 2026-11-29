@@ -50,7 +50,7 @@ The contact API stores each valid message in SQLite. If Gmail SMTP values are co
 
 ## Admin
 
-Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in your private `.env` file before starting the application. The admin area supports adding, editing, and deleting project entries, viewing contact messages, and uploading PNG, JPG, WEBP, and PDF files up to 5 MB.
+Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in your private `.env` file before starting the application. The admin area supports adding, editing, and deleting project entries, viewing contact messages, and uploading PNG, JPG, WEBP, and PDF files up to 5 MB. To activate the home page resume button, upload your resume using the exact filename `resume.pdf`.
 
 Uploaded files are stored in a persistent volume and can be served under `/uploads/<filename>`. Only upload files you trust.
 
